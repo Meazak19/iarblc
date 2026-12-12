@@ -9,6 +9,8 @@
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none)').matches;
+  // phones & tablets: no scroll-driven fades / parallax / pinning
+  const isMobile = window.matchMedia('(max-width: 991px)').matches;
   const $  = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -48,14 +50,20 @@
       e.preventDefault();
       const target = document.querySelector(href);
       if (!target) return;
+      const wasOpen = document.body.classList.contains('menu-open');
       closeMenu();
-      // pause during the scroll like a good storyteller
-      lenis.scrollTo(target, {
-        offset: 0,
-        duration: 1.6,
-        easing: t => 1 - Math.pow(1 - t, 4),
-        onComplete: () => history.replaceState(null, '', href)
-      });
+      const go = () => {
+        lenis.resize && lenis.resize();
+        lenis.scrollTo(target, {
+          offset: 0,
+          duration: wasOpen ? 1.1 : 1.6,
+          immediate: false,
+          force: true,
+          easing: t => 1 - Math.pow(1 - t, 4),
+          onComplete: () => history.replaceState(null, '', href)
+        });
+      };
+      if (wasOpen) setTimeout(go, 80); else go();
     });
   }
 
@@ -69,9 +77,13 @@
       e.preventDefault();
       const target = document.querySelector(href);
       if (!target) return;
+      const wasOpen = document.body.classList.contains('menu-open');
       closeMenu();
-      const y = target.getBoundingClientRect().top + window.pageYOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      const go = () => {
+        const y = target.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      };
+      if (wasOpen) setTimeout(go, 80); else go();
     });
   }
 
@@ -220,7 +232,7 @@
   const menuLinks = $$('.menu-links a');
   const previewFigs = $$('.menu-preview figure');
   const menuCap = $('#menuCap');
-  const previewCaptions = ['Prologue', 'The Chambers', 'The Practice', 'The Journey', 'The World Stage', 'The People', 'Enquiries'];
+  const previewCaptions = ['Home', 'The Chambers', 'Core Practice Areas', 'Pre-Arbitral & Post-Award Strategy', 'Sectoral Reach', 'Members of Chambers', 'Connect With Us'];
   let menuTl = null;
 
   gsap.set(overlay, { opacity: 0, visibility: 'hidden' });
@@ -262,6 +274,7 @@
   function closeMenu() {
     if (!document.body.classList.contains('menu-open')) { if (lenis) lenis.start(); return; }
     document.body.classList.remove('menu-open');
+    if (lenis) lenis.start();
     if (menuTl) menuTl.kill();
     gsap.to(overlay, {
       opacity: 0,
@@ -345,6 +358,8 @@
     const img = $('#heroImg');
     if (!hero || !sticky) return;
 
+    if (isMobile) return; // static hero on mobile — no shrink, dim or parallax
+
     if (!isTouch && !prefersReduced) {
       // interior slow push while hero is pinned
       gsap.to(img, {
@@ -375,6 +390,7 @@
      9 · GENERIC REVEALS
      ──────────────────────────────────────────────────────────── */
   $$('[data-reveal]').forEach(el => {
+    if (isMobile) return;
     gsap.fromTo(el,
       { y: 34, opacity: 0 },
       {
@@ -388,6 +404,7 @@
      10 · SPLIT HEADLINES
      ──────────────────────────────────────────────────────────── */
   function initSplitReveals() {
+    if (isMobile) return;
     buildSplits();
     splits.forEach(({ split, host }) => {
       gsap.set(host, { opacity: 1 });
@@ -405,6 +422,7 @@
      11 · CLIP IMAGE REVEALS + data-parallax layers
      ──────────────────────────────────────────────────────────── */
   $$('.img-reveal').forEach(wrap => {
+    if (isMobile) return;
     gsap.fromTo(wrap,
       { clipPath: 'inset(0% 0% 100% 0%)' },
       {
@@ -435,7 +453,7 @@
   (function manifesto() {
     const mf = $('#manifesto');
     const textEl = $('#mfText');
-    if (!mf || !textEl || prefersReduced) return;
+    if (!mf || !textEl || prefersReduced || isMobile) return;
 
     // wrap words (keeping <em> italic accents)
     const frag = document.createDocumentFragment();
@@ -466,27 +484,15 @@
       ease: 'none',
       scrollTrigger: {
         trigger: mf,
-        start: 'top 65%',
-        end: 'bottom 75%',
+        start: 'top 72%',
+        end: 'center 52%',
         scrub: .5
       }
     });
-    // ambient wash + seal parallax
-    gsap.fromTo('.mf-wash', { opacity: .35 }, {
-      opacity: 1, ease: 'none',
-      scrollTrigger: { trigger: mf, start: 'top bottom', end: 'bottom top', scrub: true }
-    });
-    const mark = $('.mf-mark');
-    if (mark) {
-      gsap.fromTo(mark, { rotate: -12, y: 18 }, {
-        rotate: 8, y: -14, ease: 'none',
-        scrollTrigger: { trigger: mf, start: 'top bottom', end: 'bottom top', scrub: 1 }
-      });
-    }
-    // left rail: kicker + index reveal on scroll
-    gsap.from('.mf-kicker, .mf-side ol li', {
-      opacity: 0, y: 22, duration: .8, stagger: .1, ease: 'power3.out',
-      scrollTrigger: { trigger: mf, start: 'top 62%', once: true }
+    // kicker, pillars reveal
+    gsap.from('.mf-kicker, .mf-qmark, .mf-pillars li', {
+      opacity: 0, y: 22, duration: .9, stagger: .12, ease: 'power3.out',
+      scrollTrigger: { trigger: mf, start: 'top 70%', once: true }
     });
   })();
 
@@ -641,6 +647,26 @@
     });
   });
 
+  // ── mobile: practice areas as a one-at-a-time swipe carousel ──
+  (function practiceCarousel() {
+    if (!isMobile) return;
+    const track = $('#hpTrack');
+    const dots = $$('#hpDots button');
+    if (!track || !dots.length) return;
+    track.setAttribute('data-lenis-prevent', '');
+    const slides = Array.from(track.children);
+    const update = () => {
+      const w = track.clientWidth || 1;
+      const idx = clamp(Math.round(track.scrollLeft / w), 0, slides.length - 1);
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === idx));
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    dots.forEach((d, i) => d.addEventListener('click', () => {
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    }));
+    update();
+  })();
+
   /* ────────────────────────────────────────────────────────────
      16 · INTERLUDE BELT — scroll-velocity marquee
      ──────────────────────────────────────────────────────────── */
@@ -682,7 +708,7 @@
      ──────────────────────────────────────────────────────────── */
   (function journey() {
     const timelineEl = $('#timeline');
-    if (!timelineEl) return;
+    if (!timelineEl || isMobile) return;
 
     gsap.to('#tlFill', {
       scaleY: 1, ease: 'none',
@@ -691,7 +717,7 @@
 
     const jvItems = $$('.jv-item');
     const jvAct = $('#jvAct');
-    const actNames = ['Act 01 — Pre-arbitral', 'Act 02 — At the table', 'Act 03 — Post-award'];
+    const actNames = ['Pre-Arbitral Advisory', 'Post-Award Counsel'];
     let currentAct = 0;
 
     function showAct(idx) {
@@ -732,6 +758,7 @@
      18 · PEOPLE CARDS
      ──────────────────────────────────────────────────────────── */
   $$('.people-row > div').forEach((card, i) => {
+    if (isMobile) return;
     gsap.fromTo(card,
       { y: 50, opacity: 0 },
       {
@@ -761,6 +788,7 @@
      19 · INSTRUMENTS — rows + floating image preview
      ──────────────────────────────────────────────────────────── */
   $$('.ins-row').forEach((row, i) => {
+    if (isMobile) return;
     gsap.fromTo(row,
       { opacity: 0, y: 30 },
       {
@@ -824,6 +852,14 @@
     const isDesktop = window.matchMedia('(min-width: 992px)').matches;
     const arcs = $$('.arc');
     const seats = $$('.seat-row');
+
+    if (isMobile) {
+      // static map on mobile — everything visible, nothing animates on scroll
+      arcs.forEach(a => { a.style.strokeDasharray = 'none'; a.style.strokeDashoffset = '0'; });
+      gsap.set(seats, { opacity: 1 });
+      gsap.set('.map-dots', { opacity: 1 });
+      return;
+    }
 
     // ── dot map: dots fade up, arcs draw, seats pop ──
     gsap.fromTo('.map-dots',
@@ -894,6 +930,7 @@
      21 · FINALE — masked lines, breathing rings, magnetic mail
      ──────────────────────────────────────────────────────────── */
   (function finale() {
+    if (isMobile) return;
     const lines = $$('.finale-title .line > span');
     if (lines.length) {
       gsap.fromTo(lines,
@@ -948,7 +985,7 @@
      ──────────────────────────────────────────────────────────── */
   (function footerMark() {
     const mark = $('#footerMark');
-    if (!mark || prefersReduced) return;
+    if (!mark || prefersReduced || isMobile) return;
     gsap.fromTo(mark,
       { yPercent: 40, opacity: 0 },
       {
