@@ -109,3 +109,10 @@ iarblc/
 - **Contact** — all emails and numbers from the brief are live `mailto:` / `tel:` links.
 - **Logo** — your upload, cut to transparent white + navy versions used in header, preloader, menu watermark and footer.
 - **Bootstrap 4** — grid and utilities only; the visual system is hand-written CSS on top.
+
+
+---
+
+## Simplified build (Dec 2026)
+
+Scroll animations, pinned panels, smooth-scroll, custom cursor, preloader and the chapter rail were removed. Layout is one simple top-to-bottom flow, tuned mobile-first (`css/simple.css` loaded after `style.css`; `js/main.js` only toggles the menu). Logo lockup: `assets/img/logo-lockup.png`.
