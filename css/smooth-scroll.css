@@ -1,0 +1,5 @@
+/* Lenis smooth scroll — required base styles (js/smooth-scroll.js adds these classes to <html>) */
+html.lenis, html.lenis body{ height:auto; }
+html.lenis, .lenis.lenis-smooth{ scroll-behavior:auto !important; }   /* Lenis does the smoothing, not the browser */
+.lenis.lenis-smooth [data-lenis-prevent]{ overscroll-behavior:contain; }
+.lenis.lenis-stopped{ overflow:hidden; }

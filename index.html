@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/simple.css">
+  <link rel="stylesheet" href="css/fonts-globe.css">
+  <link rel="stylesheet" href="css/globe-section.css">
+  <link rel="stylesheet" href="css/smooth-scroll.css">
 </head>
 <body>
 
@@ -73,64 +76,22 @@
 
   <main id="content">
 
-    <!-- ─────────── HERO · PROLOGUE ─────────── -->
-    <section class="hero" id="hero">
-      <div class="hero-sticky" id="heroSticky">
-        <div class="hero-media">
-          <img src="assets/img/hero-court.jpg" alt="The candlelit great hall of an international arbitration chamber" id="heroImg">
-          <div class="hero-shade"></div>
-          <div class="hero-vignette"></div>
-        </div>
-
-        <div class="container-fluid hero-inner">
-          <p class="eyebrow hero-eyebrow">
-            <span class="dot"></span> Inbavijayan Arbitration Law Chambers
-          </p>
-
-          <h1 class="hero-title">
-            <span class="line"><span class="w">Global</span> <span class="w">Excellence</span></span>
-            <span class="line"><span class="w">in</span> <span class="w"><em>International</em></span></span>
-            <span class="line"><span class="w">Arbitration</span></span>
-          </h1>
-
-          <div class="row hero-base">
-            <div class="col-lg-5">
-              <p class="hero-lede" data-hero-fade>
-                A pioneering chambers dedicated exclusively to the practice of international
-                arbitration — a distinguished collective of independent arbitration
-                professionals across diverse sectors.
-              </p>
-            </div>
-            <div class="col-lg-7">
-              <div class="hero-ctas" data-hero-fade>
-                <a href="#chambers" class="btn btn-line" data-anchor>
-                  <span>Explore</span>
-                </a>
-                <a href="#contact" class="hero-link" data-anchor>Connect With Us
-                </a>
-              </div>
-            </div>
+    <!-- ─────────── GLOBAL EXCELLENCE · GLOBE ─────────── -->
+    <section class="gx" id="hero" aria-labelledby="gxTitle">
+      <div class="gx-inner">
+        <div class="gx-copy">
+          <span class="gx-rule" aria-hidden="true"></span>
+          <h1 class="gx-title" id="gxTitle">Global Excellence in <span>International Arbitration</span></h1>
+          <ul class="gx-chips">
+            <li>Commercial</li><li>Investment Treaty</li><li>Inter-State</li><li>Public International Law</li><li>Advisory</li>
+          </ul>
+          <p class="gx-text">A pioneering chambers dedicated exclusively to the practice of international arbitration: a distinguished collective of independent arbitration professionals across diverse sectors.</p>
+          <div class="gx-ctas">
+            <a class="gx-btn" href="#contact">Connect With Us</a>
+            <a class="gx-btn gx-btn--alt" href="#chambers">About the Chambers</a>
           </div>
         </div>
-
-        <a href="#chambers" class="hero-scroll" data-anchor aria-label="Scroll to begin">
-          <span>Scroll</span>
-          <i></i>
-        </a>
-
-        <div class="hero-ticker">
-          <div class="ticker">
-            <div class="ticker-track" id="tickerTrack">
-              <span class="ticker-set">
-                <span>International Commercial Arbitration</span><b>✦</b>
-                <span>Investment Treaty Arbitration</span><b>✦</b>
-                <span>Inter-State Arbitration</span><b>✦</b>
-                <span>Public International Law Arbitrations</span><b>✦</b>
-                <span>International Arbitration Advisory</span><b>✦</b>
-              </span>
-            </div>
-          </div>
-        </div>
+        <canvas class="gx-globe" data-mode="labels" width="800" height="800" role="img" aria-label="Rotating globe showing country names; drag to turn it"></canvas>
       </div>
     </section>
 
@@ -561,6 +522,13 @@
   <script src="assets/vendor/jquery.min.js"></script>
   <script src="assets/vendor/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="js/smooth-scroll.js"></script>
+  <script src="assets/vendor/d3-array.min.js"></script>
+  <script src="assets/vendor/d3-geo.min.js"></script>
+  <script src="assets/vendor/topojson-client.min.js"></script>
+  <script src="assets/data/world-110m.js"></script>
+  <script src="js/globe-section.js"></script>
 
   <noscript><style>.preloader{display:none!important}</style></noscript>
 </body>
