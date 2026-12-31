@@ -56,6 +56,63 @@
 }
 .gx-globe.is-dragging{ cursor:grabbing; }
 
+/* ═══ hero (first section): navy gradient instead of the photo, globe on the right ═══ */
+.hero-sticky.hero--gradient{
+  background:linear-gradient(135deg, #0a1226 0%, #101b39 45%, #1b2b58 100%);
+}
+
+/* the whole block (title, globe, lede, buttons) is centred top-to-bottom in the section */
+.hero-sticky.hero--gradient{ justify-content:center; }
+.hero-inner.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  column-gap:clamp(24px, 3vw, 56px);
+  align-items:stretch;
+  padding-top:calc(80px + clamp(12px, 3vh, 36px));   /* clears the fixed header */
+  padding-bottom:clamp(24px, 4.5vh, 52px);
+}
+/* left: title centred in the space, lede on the bottom line (level with the buttons) */
+.hero-left{ display:flex; flex-direction:column; min-width:0; }
+.hero-grid .hero-head{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+.hero-grid .hero-title{ margin-bottom:clamp(1.5rem, 4vh, 2.6rem); }
+@media (min-width:992px){ .hero-grid .hero-title{ font-size:clamp(2.8rem, 6.3vw, 7.2rem); } }
+/* right: big globe, buttons under it on the right */
+.hero-right{ display:flex; flex-direction:column; align-items:flex-end; gap:clamp(4px, 1vh, 12px); }
+.hero-grid .hero-ctas{ justify-content:flex-end; margin:clamp(14px, 2.6vh, 28px) 0 0; }   /* a little more room under the globe */
+@media (min-width:992px){
+  .hero-grid .hero-lede{ margin-bottom:clamp(36px, 7vh, 80px); }                     /* lifts the paragraph up */
+}
+
+/* globe: big and lifted off the background */
+.hero .hero-globe{
+  align-self:center;
+  position:relative; z-index:3;
+  width:min(47vw, calc(100svh - 252px), 860px);   /* globe + buttons + header fit one screen */
+  min-width:320px;
+  touch-action:none;                                /* full 360° drag on touch screens */
+  outline:none;
+  filter:none;
+}
+.hero .hero-globe:focus-visible{ outline:2px solid #e3bd72; outline-offset:4px; border-radius:50%; }
+
+/* tablet & phone: one centred column — title, text, globe, buttons */
+@media (max-width:991px){
+  .hero-inner.hero-grid{
+    grid-template-columns:minmax(0, 1fr);
+    justify-items:center; text-align:center;
+    padding-top:120px; padding-bottom:56px; row-gap:24px;
+  }
+  .hero-left, .hero-right{ align-items:center; width:100%; }
+  /* small heading stays on one line, dot beside the text */
+  .hero-grid .hero-eyebrow{
+    flex-wrap:nowrap; white-space:nowrap; justify-content:center; gap:8px;
+    font-size:clamp(.5rem, 2.7vw, .72rem); letter-spacing:.14em;
+  }
+  .hero-grid .hero-eyebrow .dot{ flex:0 0 auto; }
+  .hero .hero-globe{ width:100%; max-width:520px; min-width:0; margin-left:auto; margin-right:auto; align-self:center; }
+  .hero-grid .hero-ctas{ justify-content:center; }
+}
+
 /* tablet & phone: one centred column, text above the globe */
 @media (max-width:900px){
   .gx{ min-height:auto; padding:110px 0 56px; }

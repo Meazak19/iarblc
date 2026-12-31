@@ -76,22 +76,43 @@
 
   <main id="content">
 
-    <!-- ─────────── GLOBAL EXCELLENCE · GLOBE ─────────── -->
-    <section class="gx" id="hero" aria-labelledby="gxTitle">
-      <div class="gx-inner">
-        <div class="gx-copy">
-          <span class="gx-rule" aria-hidden="true"></span>
-          <h1 class="gx-title" id="gxTitle">Global Excellence in <span>International Arbitration</span></h1>
-          <ul class="gx-chips">
-            <li>Commercial</li><li>Investment Treaty</li><li>Inter-State</li><li>Public International Law</li><li>Advisory</li>
-          </ul>
-          <p class="gx-text">A pioneering chambers dedicated exclusively to the practice of international arbitration: a distinguished collective of independent arbitration professionals across diverse sectors.</p>
-          <div class="gx-ctas">
-            <a class="gx-btn" href="#contact">Connect With Us</a>
-            <a class="gx-btn gx-btn--alt" href="#chambers">About the Chambers</a>
+    <!-- ─────────── HERO · PROLOGUE ─────────── -->
+    <section class="hero" id="hero">
+      <div class="hero-sticky hero--gradient" id="heroSticky">
+        <!-- two columns, centred in the section: [title + lede] | [globe + buttons] -->
+        <div class="container-fluid hero-inner hero-grid">
+         <div class="hero-left">
+          <div class="hero-head">
+            <p class="eyebrow hero-eyebrow">
+              <span class="dot"></span> Inbavijayan Arbitration Law Chambers
+            </p>
+
+            <h1 class="hero-title">
+              <span class="line"><span class="w">Global</span> <span class="w">Excellence</span></span>
+              <span class="line"><span class="w">in</span> <span class="w"><em>International</em></span></span>
+              <span class="line"><span class="w">Arbitration</span></span>
+            </h1>
           </div>
+
+          <p class="hero-lede" data-hero-fade>
+            A pioneering chambers dedicated exclusively to the practice of international
+            arbitration — a distinguished collective of independent arbitration
+            professionals across diverse sectors.
+          </p>
+         </div>
+
+         <div class="hero-right">
+          <!-- globe: right side, 360° rotatable -->
+          <canvas class="gx-globe hero-globe" data-mode="labels" width="800" height="800" tabindex="0" role="img" aria-label="Globe showing country names. Drag, or use the arrow keys, to rotate it 360 degrees in any direction."></canvas>
+
+          <div class="hero-ctas" data-hero-fade>
+            <a href="#chambers" class="btn btn-line" data-anchor>
+              <span>Explore</span>
+            </a>
+            <a href="#contact" class="hero-link" data-anchor>Connect with us</a>
+          </div>
+         </div>
         </div>
-        <canvas class="gx-globe" data-mode="labels" width="800" height="800" role="img" aria-label="Rotating globe showing country names; drag to turn it"></canvas>
       </div>
     </section>
 
